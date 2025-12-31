@@ -12,6 +12,7 @@
 }
 html{
     scroll-behavior: smooth;
+    overflow-x: hidden;
 }
 
 /* custom scroll bar */
@@ -100,7 +101,7 @@ section .title::after{
 }
 .navbar .logo a{
     color: #fff;
-    font-size: 35px;
+    font-size: 30px;
     font-weight: 600;
     cursor: pointer;
 }
@@ -413,7 +414,7 @@ section .title::after{
     background:rgba(255, 255, 255, 0.05);
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
     border-radius: 8px;
-    backdrop-filter: blur(10ox);
+    backdrop-filter: blur(10px);
     z-index: 1;
     transition: 0.5s;
     color: #fff;
@@ -475,7 +476,7 @@ section .title::after{
     opacity: 0;
     transition: 0.5s;
     animation: animate 2s ease-in-out infinite;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 05);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
 }
 .container .box:hover #first::before 
 {
@@ -563,7 +564,7 @@ section .title::after{
     opacity: 0;
     transition: 0.5s;
     animation: animate 2s ease-in-out infinite;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 05);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
     animation-delay: -1s;
 }
 
@@ -1126,7 +1127,7 @@ footer .wave#wave4
     .navbar .menu li a{
         display: inline-block;
         margin: 20px 0;
-        font-size: 25px;
+        font-size: 12px;
     }
     .home .home-content .text-2{
         font-size: 70px;
@@ -1206,7 +1207,10 @@ footer .wave#wave4
     .services .serv-content .card{
         width: 100%;
     }
-}
+    .navbar .logo a{
+        font-size: 28px;
+    }
+} 
 
 @media (max-width: 600px) {
     .container .box {
@@ -1239,14 +1243,14 @@ footer .wave#wave4
 
 @media (max-width: 500px) {
     .home .home-content .text-2{
-        font-size: 50px;
+        font-size: 44px;
     }
     .home .home-content .text-3{
-        font-size: 27px;
+        font-size: 26px;
     }
     .about .about-content .right .text,
     .skills .skills-content .left .text{
-        font-size: 19px;
+        font-size: 18px;
     }
     .contact .right form .fields{
         flex-direction: column;
@@ -1265,5 +1269,49 @@ footer .wave#wave4
         width: 35px;
         font-size: 23px;
         line-height: 38px;
+    }
+
+    /* Mobile-specific improvements */
+    .home {
+        background-attachment: scroll; /* avoid fixed backgrounds on mobile */
+        background-position: center top;
+        min-height: 70vh;
+        position: relative; /* enable overlay */
+    }
+    .home::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to bottom, rgba(0,0,0,0.45), rgba(0,0,0,0.25));
+        z-index: 0;
+    }
+    .home .max-width { position: relative; z-index: 1; }
+    .home .home-content .text-2 { font-size: 36px; line-height: 1.05; }
+    .home .home-content .text-3 { font-size: 22px; }
+    .classbox { width: 140px; height: 64px; margin-top: 28px; }
+    .menu-btn { padding: 10px; } /* larger touch area for menu */
+    .navbar .menu li a { font-size: 16px; padding: 12px 8px; }
+    .navbar .logo a{
+        font-size: 24px;
+    }
+    .about .about-content .left img { width: 100%; height: auto; max-width: 300px; }
+    .container .box { width: calc(100% - 40px); margin: 12px 20px; height: auto; }
+    .container .box::before,
+    .container .box::after,
+    .container .box span::before,
+    .container .box span::after { display: none; } /* simplify hover effects on mobile */
+    .container .box .content { left: 0; padding: 20px; }
+    .right form .button-area button { width: 100% !important; } /* full-width action button */
+    #media { gap: 16px; }
+    #media li { width: 52px; height: 52px; }
+    #media li a { font-size: 1.2em; }
+
+    footer { padding: 20px 16px; }
+    footer h2 { font-size: 1.3em; }
+} 
+
+@media (max-width: 360px) {
+    .navbar .logo a{
+        font-size: 20px;
     }
 }
